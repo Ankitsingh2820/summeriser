@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>AI Study Assistant</h1>
+    <p>Summarize notes • Generate questions • Create assignments</p>
+</header>
+
+<div class="container">
+
+    <!-- INPUT FORM -->
+    <form method="POST" enctype="multipart/form-data" class="card">
+
+        <label>Paste Notes</label>
+        <textarea name="text" placeholder="Paste your notes here...">{{ original_text }}</textarea>
+
+        <div class="file-upload">
+            <label>Upload PDF / DOCX</label>
+            <input type="file" name="file" accept=".pdf,.docx">
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="primary">
+                Generate Summary & Questions
+            </button>
+        </div>
+
+    </form>
+
+    <!-- SUMMARY SECTION -->
+   {% if summary %}
+<section class="card">
+    <h2>📘 Summary</h2>
+
+    <ul class="summary-list">
+        {% for point in summary %}
+            <li>{{ point }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="card-actions">
+    <form action="/export/pdf" method="POST" style="display:inline;">
+    <input type="hidden" name="summary" value="{{ summary | join('\n') }}">
+    <button type="submit" class="btn secondary"> Download PDF</button>
+</form>
+
+<form action="/export/docx" method="POST" style="display:inline;">
+    <input type="hidden" name="summary" value="{{ summary | join('\n') }}">
+    <button type="submit" class="btn secondary"> Download Word</button>
+</form>
+
+    <button onclick="copySummary()" class="btn">Copy</button>
+    <button onclick="shareSummary()" class="btn primary">Share</button>
+</div>
+
+</section>
+{% endif %}
+
+    <!-- QUESTIONS SECTION -->
+    {% if questions %}
+    <section class="card">
+        <h2>📝 Questions & Assignments</h2>
+
+        <ul class="question-list">
+            {% for qtype, q, ans in questions %}
+            <li>
+                <span class="q-type">{{ qtype }}</span>
+                <p class="question">{{ q }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+</div>
+
+<!-- SCRIPTS -->
+<script>
+function shareSummary() {
+    let text = "";
+    document.querySelectorAll(".summary-list li").forEach(li => {
+        text += "• " + li.innerText + "\n";
+    });
+
+    if (navigator.share) {
+        navigator.share({ text });
+    } else {
+        navigator.clipboard.writeText(text);
+        alert("Summary copied! You can paste and share it.");
+    }
+}
+</script>
+<script>
+function copySummary() {
+    let text = "";
+    document.querySelectorAll(".summary-list li").forEach(li => {
+        text += "• " + li.innerText + "\n";
+    });
+    navigator.clipboard.writeText(text);
+    alert("Summary copied!");
+}
+
+function shareSummary() {
+    let text = "";
+    document.querySelectorAll(".summary-list li").forEach(li => {
+        text += "• " + li.innerText + "\n";
+    });
+
+    if (navigator.share) {
+        navigator.share({ text: text });
+    } else {
+        alert("Sharing not supported on this browser.");
+    }
+}
+</script>
+
+</body>
+</html>
