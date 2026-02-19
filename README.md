@@ -65,10 +65,11 @@ Word Export	  -   python-docx
 Frontend	        HTML, CSS, Jinja2
 
 # How to Run the Project
+sample:https://summeriser.onrender.com/
 
 1. Clone the Repository
    
-git clone https://github.com/Yashodha05/AI-Quiz-Summarizer.git
+git clone https://github.com/Ankitsingh2820/AI-Quiz-Summarizer.git
   
 cd AI-Quiz-Summarizer
   
