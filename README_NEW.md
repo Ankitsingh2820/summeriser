@@ -106,6 +106,27 @@ if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
 ```
 
+## 🌐 Deployment
+
+### Quick Deploy to Render (Free & Easy)
+
+1. Go to https://render.com
+2. Click "New Web Service"
+3. Connect your GitHub repository
+4. Set Build Command: `pip install -r requirements.txt`
+5. Set Start Command: `gunicorn app:app`
+6. Add environment variable: `FLASK_ENV=production`
+7. Click Deploy!
+
+Your live URL will be: `https://your-app-name.onrender.com`
+
+### Other Deployment Options
+- **Railway**: https://railway.app (free credits)
+- **Heroku**: https://heroku.com (alternative)
+- **PythonAnywhere**: https://pythonanywhere.com
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
+
 ## 📚 How It Works
 
 ### Summarization Algorithm
