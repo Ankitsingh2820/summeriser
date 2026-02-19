@@ -122,10 +122,10 @@ Dark mode UI
 
 # Developed By
 
-Yashodha A
+Ankit kumar
 
 Computer Science and Engineering
 
-University of Visveswaraya College of Engineering 
+Dit university 
 
 ⭐ If you like this project, don’t forget to star the repository!
