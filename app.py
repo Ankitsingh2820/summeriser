@@ -4,6 +4,10 @@ from quiz_summarizer import generate_questions
 from utils import clean_text
 from file_reader import read_file
 import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
@@ -13,6 +17,11 @@ import io
 app = Flask(__name__)
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+# Production settings
+app.config['ENV'] = os.getenv('FLASK_ENV', 'development')
+app.config['DEBUG'] = os.getenv('DEBUG', 'False') == 'True'
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -130,4 +139,7 @@ def export_docx():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Use environment variables for port and host
+    port = int(os.getenv('PORT', 5000))
+    debug = os.getenv('FLASK_ENV', 'development') == 'development'
+    app.run(host='0.0.0.0', port=port, debug=debug)
