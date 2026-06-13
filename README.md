@@ -1,6 +1,10 @@
 # AI Quiz & Summary Generator
 
-A professional AI-powered web application that generates clean summaries, quizzes, and exportable documents (PDF & Word) from uploaded text or documents. Built using Python, Flask, and NLP techniques, this project is designed for students, educators, and learners to save study time and improve understanding.
+## Live Demo
+
+[https://summeriser.streamlit.app](https://summeriser.streamlit.app)
+
+A professional AI-powered web application that generates clean summaries, quizzes, and exportable documents (PDF & Word) from uploaded text or documents. Built using Python, Streamlit, and NLP techniques, this project is designed for students, educators, and learners to save study time and improve understanding.
 
 # Features
 
